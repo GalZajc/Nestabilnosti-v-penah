@@ -1,0 +1,5 @@
+{
+  "name": "Parallelogram Shear Solver",
+  "description": "Interactive geometry tool to solve for point P in a sheared parallelogram using analytical linear transformations.",
+  "requestFramePermissions": []
+}
