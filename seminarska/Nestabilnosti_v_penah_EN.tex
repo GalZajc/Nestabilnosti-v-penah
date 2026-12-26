@@ -1,0 +1,636 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[scaled]{helvet}
+
+\setlength{\textwidth}{180mm}
+\setlength{\oddsidemargin}{-10.4mm}
+\setlength{\evensidemargin}{-10.4mm}
+\setlength{\topmargin}{-10.4mm}
+\setlength{\headheight}{0mm}
+\setlength{\headsep}{0mm}
+\setlength{\textheight}{258mm}
+\setlength{\footskip}{8mm}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75\baselineskip}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{Images/}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\refname}{References}
+\renewcommand{\figurename}{Figure}
+
+% All figures appear exactly where they are cited, equivalent to the [H] option.
+\makeatletter
+\renewenvironment{figure}[1][H]
+    {\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}
+    {\end{minipage}\par\medskip}
+\makeatother
+
+\begin{document}
+
+\begin{center}
+    \pagenumbering{gobble}
+    \vspace*{4.2cm}
+    {\fontsize{36}{41}\selectfont\textbf{INSTABILITIES IN FOAMS}\par}
+    \vspace{1.2cm}
+    {\fontsize{24}{29}\selectfont Gal Zajc\par}
+    \vspace{0.45cm}
+    {\fontsize{18}{22}\selectfont FMS\par}
+    \vspace{0.45cm}
+    {\fontsize{18}{22}\selectfont FMF, UL, 2025/2026\par}
+    \vspace{0.45cm}
+    {\small\textit{AI-generated English translation of the Slovene original; not verified by the author.}\par}
+\end{center}
+
+\vspace{2.8cm}
+{\Large\textbf{SUMMARY}\par}
+\vspace{0.45cm}
+
+A foam is a system of gas bubbles in a liquid. We distinguish wet foam, with round bubbles, from dry foam, with thin liquid walls between the gas cells. Plateau's laws follow from the balance of forces in a dry foam: every edge is shared by three faces, which meet at angles of \(120^\circ\), and every vertex is shared by four edges, with tetrahedral angles of \(109.47^\circ\) between them. We then derive von Neumann's law for two-dimensional cells, according to which cells with fewer than six sides shrink, while cells with more sides grow. We also discuss drainage, coalescence, and the influence of surfactants and the Marangoni effect on foam stability. In the last part we look at Princen's two-dimensional model of a dry foam. From the geometry of the films we calculate the shear stress and show when a rearrangement occurs.
+
+\newpage
+\pagenumbering{arabic}
+
+\begingroup
+\hypersetup{allcolors=black}
+\setlength{\parskip}{0pt}
+\small
+\renewcommand{\baselinestretch}{0.92}\selectfont
+\tableofcontents
+\endgroup
+
+\section{INTRODUCTION}
+
+\subsection{What is a foam?}
+
+A foam is a colloid in which the continuous phase is a liquid and the dispersed phase is a gas. Put simply: gas bubbles in a liquid. We know many examples of foam from everyday life: whipped cream, shaving foam, the foam on beer, and so on. Another interesting example is firefighting foam, which must spread over a fire quickly enough (and so be sufficiently fluid), while at the same time forming a stable blanket over the burning surface.
+
+Surface energy is essential in foams. If the total surface area of all the bubbles is \(S\), the surface contribution to the free energy is
+\begin{equation}
+    E_{\mathrm{pov}}=\gamma S,
+    \label{eq:povrsinska_energija_nova}
+\end{equation}
+where \(\gamma\) is the surface tension. Because of its large surface area $S$, a foam has a large surface energy compared with its potential energy, so gravity is often neglected in calculations involving foams. Gravity does, however, really come into play in drainage (the flow of liquid out from between the bubbles). A foam tends to reduce its surface energy, so bubbles burst and merge, which decreases the surface area $S$.
+
+If a foam contains a lot of gas and little liquid, it has a low density $\rho_{\mathrm{pena}}= \phi_l\rho_l+\phi_g\rho_g$ and a high compressibility $\chi_{\mathrm{pena}}\approx\phi_g\chi_g$,
+where \(\phi_l\) and \(\phi_g\) are the volume fractions of liquid and gas (so that $\phi_l+\phi_g=1$).
+
+\subsection{Wet and dry foam}
+
+\noindent
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+Foams are divided into wet and dry foams (Figure \ref{fig:mokra_pena_kozarca}). A foam is wet if it contains at least \(\phi_l=15\,\%\) liquid; otherwise it is dry. This limit is a useful definition for describing the geometry of a foam, but it is not a sharp thermodynamic phase boundary.\cite{hutzler2005}
+
+In a wet foam the bubbles are round, because a sphere has the smallest surface area for a given volume. As long as there is enough liquid, the bubbles can move past one another and the foam flows almost unhindered under shear. When the gas fraction increases up to jamming, the bubbles begin to touch and the system can already sustain shear stresses. For randomly packed spheres of equal size, the typical gas fraction is about \(\phi_g=0.64\), and in 2D about \(\phi_g=0.84\); the actual jamming values, however, depend on the bubble size distribution.\cite{drenckhan2015}
+
+Although small shear forces already appear at \(64\,\%\) air, such a foam is still called wet, all the way up to \(85\,\%\) air. Above this limit the bubbles touch so tightly that they deform into various polygons in the plane, or polyhedra in space (with curved edges and faces).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{01_mokra_pena_kozarca.png}
+        \caption{Wet and dry foam in an everyday example: in the mineral water in the left image the bubbles are still completely separate (wet foam); in the beer foam in the right image it is similar at the bottom (wet foam), while at the top a tight network of thin films already appears, where most of the water has drained away (dry foam). Photo sources: left \cite{slika_voda}; right \cite{slika_pivo}.}
+        \label{fig:mokra_pena_kozarca}
+    \end{figure}
+\end{minipage}
+
+In a dry foam the walls between the bubbles (faces) are very thin, often of the order of a few micrometres (Figure \ref{fig:suha_pena_tri_pogledi}). Almost all of the liquid is in the thicker channels (the edges where these faces meet). \cite{weaire2007,drenckhan2015}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{02_suha_pena_poliedrske_celice.png}\\[-0.1cm]
+        {\small (a) 2D dry foam up close}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{03_suha_pena_filmovi.png}\\[-0.1cm]
+        {\small (b) 3D dry foam up close}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{04_suha_pena_120_stopinj.png}\\[-0.1cm]
+        {\small (c) a thick channel (junction edge) shared by 3 thin faces; the angles between the faces are \(120^\circ\)}
+    \end{minipage}
+    \caption{Three views of a dry foam. Image sources: (a) \cite{slika_suha_2d}; (b) \cite{slika_suha_3d}; (c) \cite{slika_kanal}.}
+    \label{fig:suha_pena_tri_pogledi}
+\end{figure}
+
+
+\newpage
+\section{PLATEAU'S LAWS FOR DRY FOAM}
+
+When a foam is dry enough, its shape can be understood well with a few very simple rules, called Plateau's laws (Figure \ref{fig:plateaujeva_pravila_3d_nova}):
+\begin{enumerate}
+    \item A soap film forms closed surfaces.
+    \item Every smooth face (the interface between neighbouring cells) has a constant sum of principal curvatures.
+    \item Every edge is shared by $3$ faces. The angles between these faces are \(120^\circ\).
+    \item Every vertex is shared by $4$ edges. The angles between these edges are \(109.47^\circ\) (tetrahedral).
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{05_plateaujeva_pravila_3d_v12.png}
+    \caption{Dry foam and Plateau's laws. Source of the sketches: \cite{slika_plateau}.}
+    \label{fig:plateaujeva_pravila_3d_nova}
+\end{figure}
+
+\subsection{Closed surfaces and constant mean curvature}
+
+The first law is obvious, since on an unclosed face surface tension would pull on the free edge and such a face would simply collapse.
+
+The second law follows from the Young--Laplace relation. On the interface between cells $1$ and $2$, in the thin soap film approximation, we have
+\begin{equation}
+    2\gamma\left(\frac{1}{R_1}+\frac{1}{R_2}\right)=p_1-p_2,
+    \label{eq:young_laplace_nova}
+\end{equation}
+where \(R_1\) and \(R_2\) are the principal radii of curvature, and $p_1$ and $p_2$ are the pressures in cells $1$ and $2$. Here \(\gamma\) is the surface tension of a single surface between the gas and liquid phases. Since a soap film has two such surfaces, its effective surface tension is \(2\gamma\). The pressure is constant within each bubble. If \(\gamma\) is also constant, the pressure difference is therefore constant over the whole shared face, and so the mean curvature is constant as well.
+
+The special case $\frac{1}{R_1}+\frac{1}{R_2}=0$, when the pressures on both sides are equal, is called a minimal surface.\cite{weaire2007}
+
+\newpage
+\subsection{Why are edges shared by three films at \(120^\circ\)?}
+
+Consider a small piece of a shared edge of length \(\dd\ell\). Because of surface tension, each face pulls on the edge with a force of magnitude \(2\gamma\dd\ell\) (the factor $2$ appears because a soap film has two surfaces). All three faces therefore act on this piece of edge with forces of equal magnitude, and
+\begin{equation}
+    \vect F_1+\vect F_2+\vect F_3=\vect 0.
+    \label{eq:tri_sile_nova}
+\end{equation}
+
+We thus have three forces of equal magnitude in the same plane (the plane that is perpendicular, at the observed point, to the junction edge of the three faces). Three forces of equal magnitude in a plane can cancel only if they are arranged as the sides of an equilateral triangle. The angle between neighbouring forces is therefore \(120^\circ\). This is Plateau's third law. If we tried to place four or more equal forces on the same edge, we could again find a vector equilibrium, but such a configuration would be unstable: at the slightest disturbance the bubbles would rearrange into several triple edges.
+
+In 2D this can be shown particularly clearly (Figure \ref{fig:t1_pred_po_nova}). A film has two surfaces, so a pair of neighbouring bubbles at a fourfold junction can slide freely in one of two possible directions. The fourfold junction splits into two triple junctions. This rearrangement is called T1: two bubbles cease to be neighbours, and the other two become neighbours.\cite{weaire2007}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{09_t1_pred_po.png}
+    \caption{The T1 rearrangement in 2D. On the left is a fourfold junction of films, which is unstable. On the right a new film appears and two stable triple junctions are formed. The films are deliberately drawn with a finite width so that the sliding is easier to visualise.}
+    \label{fig:t1_pred_po_nova}
+\end{figure}
+
+\newpage
+\subsection{Why are vertices shared by four edges at \(109.47^\circ\)?}
+
+The fourth law is less obvious. The fact that vertices are always shared by four edges is again a consequence of the instability of vertices with $5$ or more edges. We will not prove this, as it is not so simple, but it is rigorously derived in the literature.\cite{taylor1976}
+
+In the sources we also come across the analogy that the junction edges act like a kind of ropes that pull on the common vertex with forces of equal magnitude. After some thought we find an approximate explanation for this analogy (see Figure \ref{fig:plateau_sfera_in_sile}). Around a vertex where edges meet, we imagine a very small fictitious sphere. We then draw the three soap surfaces that meet in one of the edges. We see that each edge, with its three soap surfaces, effectively pulls on the sphere like a kind of rope.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{10_plateau_sfera_in_sile.png}
+    \caption{(a) The three films around a chosen junction edge. The forces of these films on the sphere are drawn. (b) Projection of these forces onto the tangent circle. (c) Their resultant $\vect F_1$. (d) All the resultants: $\vect F_1$, $\vect F_2$, $\vect F_3$ and $\vect F_4$.}
+    \label{fig:plateau_sfera_in_sile}
+\end{figure}
+
+ We thus have four ropes pulling on the common vertex with forces of equal magnitude $F_{\mathrm{rob}}= 3\,(2\gamma r)$. This is not quite right, since in general the red arcs on the sphere do not measure \(90^\circ\), as currently drawn in the sketch. Nevertheless, for the stable tetrahedral state such an analogy is correct, since all the angles between the edges are equal (tetrahedral). Using the rope analogy we can thus calculate the tetrahedral angle $\Theta$. We start with the force balance:
+
+\begingroup
+\setlength{\abovedisplayskip}{1pt}
+\setlength{\belowdisplayskip}{1pt}
+\setlength{\parskip}{0pt}
+\setlength{\jot}{1pt}
+\begin{align}
+    \vect 0 &= \vect F_1+\vect F_2+\vect F_3+\vect F_4,\notag\\
+\intertext{Since the forces are equal in magnitude, we can write $\vect F_i=F_{\mathrm{rob}}\vect e_i$ with unit vectors $\vect e_i$:}
+    \vect 0 &= \vect e_1+\vect e_2+\vect e_3+\vect e_4,\notag\\
+\intertext{We square both sides of the equation:}
+    0 &= \left(\sum_{i=1}^{4}\vect e_i\right)^2 =\sum_{i=1}^{4}\vect e_i \cdot \vect e_i
+        +2\sum_{i<j}\vect e_i\cdot\vect e_j,\notag\\
+\intertext{The sum over $i<j$ covers $4(4-1)/2=6$ different pairs, and the factor $2$ also accounts for the pairs $j<i$.}
+      &=4+2\frac{4(4-1)}{2}\cos\Theta=4+12\cos\Theta,\label{eq:tetraedrski_kot_nova}\\
+    \cos\Theta &=-\frac{4}{12}=-\frac13,\notag\\
+    \Theta &= \arccos\left(-\frac13\right)=109.47^\circ.\notag
+\end{align}
+\endgroup
+
+The tetrahedral solution is indeed obvious, but it is not so obvious that it is the only solution. Let us imagine a sketch like the one in Figure \ref{fig:plateau_sfera_in_sile} (a), in which we would draw films at angles of \(120^\circ\) around all four edges. We now mentally rotate these four triplets of films about the four junction edges, which in turn can be pointed in arbitrary directions. Intuitively it really does not seem possible that there could be any other arrangement in which the films would match up. A more rigorous proof that only the tetrahedral solution is possible can be found in the literature.\cite{taylor1976}
+
+
+\newpage
+\section{VON NEUMANN'S LAW AND COARSENING}
+\vspace{-4pt}
+
+In this chapter we are interested in what happens to a foam over time. The process is called ripening, or coarsening, of the foam and is nicely shown at the link (\href{https://www.youtube.com/watch?v=xatGqwC8WEc}{simulation of 2D coarsening on YouTube}) \cite{video_2d}. Using Plateau's third law, we will derive a very elegant result for a two-dimensional foam: the rate at which a cell grows or shrinks is determined solely by the number of its sides. Its shape has no influence on this. Figure \ref{fig:von_neumann_simulacija_nova} shows two moments from the simulation mentioned above.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{07_von_neumann_simulacija.png}
+    \caption{Initial and final state from a 2D coarsening simulation \cite{video_2d}. Small cells (with few sides) shrink and disappear, while large cells (with many sides) grow.}
+    \label{fig:von_neumann_simulacija_nova}
+\end{figure}
+\vspace{-14pt}
+
+\subsection{Transport of air through a wall}
+\vspace{-4pt}
+
+We have a network of two-dimensional bubbles, as in Figure \ref{fig:von_neumann_simulacija_nova}. In this model we assume that all films have the same thickness $h$, which is small compared with the lengths of the bubble sides. We want to find out how fast the area $A$ of each bubble changes. We get there by combining several known laws \cite{schimming2017}:
+\par\vspace{-14pt}
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item \textbf{Gas law:} $A\ell=V=\frac{N}{N_A}\frac{RT}{p}$, where we imagine the bubbles as cylinders of length $\ell$.
+    \item \textbf{Fick's law:} In a thin liquid film of thickness $h$, gas diffuses from the region of higher concentration towards the region of lower concentration. The molar flux per unit area $\ell \dd s$ is $-\frac{1}{\ell \dd s}\frac{\dd}{\dd t}\frac{N}{N_A}=j=\frac{\mathcal{D}}{h}(c_1-c_2)$, where $c_1$ and $c_2$ are the molar concentrations of dissolved gas at the film surfaces bordering bubbles $1$ and $2$,  and $\mathcal{D}$ is the diffusion coefficient of the gas in the liquid. A positive flux means outflow from bubble $1$
+    \item \textbf{Henry's law:} $c_1=s_{\mathrm{H}}p_1$ and $c_2=s_{\mathrm{H}}p_2$, where $s_{\mathrm{H}}$ is the solubility coefficient of the gas in the liquid, with units of $\mathrm{mol}/(\mathrm{m}^3\,\mathrm{Pa})$. Hence $c_1-c_2=s_{\mathrm{H}}\Delta p$
+    \item \textbf{Young--Laplace equation:} $\Delta p=p_1-p_2=2\gamma\kappa$
+\end{itemize}
+\vspace{-14pt}
+We now simply substitute these laws into one another in turn and obtain an expression for the areal flow of gas through a small section of film of length $\dd s$:
+\vspace{-4pt}
+\begin{equation}
+    \dd\left(\frac{\dd A}{\dd t}\right)
+    =\dd\left(\frac{1}{\ell}\frac{\dd}{\dd t}V\right)
+    =\text{... inserting the laws ...}
+    =-\left(\frac{2RT\mathcal{D}s_{\mathrm{H}}\gamma}{ph}\right)\kappa\,\dd s.
+\end{equation}
+It may seem that the expression in parentheses is not a constant, since it contains the pressure $p$ (which differs slightly from bubble to bubble), but in practice this is entirely negligible. Because the surface tension is small, the pressure differences between bubbles $\Delta p$ are negligible compared with the absolute (atmospheric) pressure $p$. We may therefore treat the expression in parentheses as a material constant of the system. The key finding is that the rate of gas flow (and hence the change in area) is directly proportional to the curvature $\kappa$.
+
+\newpage
+\subsection{Geometric derivation of the law}
+
+Now that we know the relation between the air flow and the curvature of a wall, we can return to our main task. To obtain the total change in the area of a bubble with time, we must integrate the local flow along the entire boundary of the bubble:
+\begin{equation}
+    \frac{\dd A}{\dd t} = - \left( \frac{2RT\mathcal{D}s_{\mathrm{H}}\gamma}{ph} \right) \oint_{\partial A} \kappa \dd s.
+\end{equation}
+Since the bubbles are bounded by circular arcs, the product of the curvature $\kappa$ and the arc length $\dd s$ is simply the change in the tangent angle (the turn in direction) along that arc. The integral of the curvature over all the walls of a bubble therefore gives the total turning angle as we travel along the smooth parts of the bubble boundary.
+
+\noindent
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+However, the direction does not change only on the smooth sections (Figure \ref{fig:von_neumann_izpeljava_nova}). According to Plateau's third law, three films meet at an angle of $120^\circ$ at every vertex. If we travel along the boundary of a bubble and reach a vertex, we must make a sharp turn there of $180^\circ - 120^\circ = 60^\circ$, or $\pi/3$. If a bubble has $n$ sides, and hence $n$ vertices, the total turn made at the vertices alone is $n \frac{\pi}{3}$.
+
+The total turning angle in one full circuit of the bubble (the total turning on all arcs plus the turns at all vertices) must amount to exactly one full revolution, that is, $2\pi$:
+\begin{equation}
+    \oint_{\partial A} \kappa \dd s + n \frac{\pi}{3} = 2\pi.
+\end{equation}
+The integral of the curvature is thus equal to $\frac{\pi}{3}(6-n)$. Inserting this into our previously derived equation for the flow, we obtain the elegant von Neumann's law:
+\begin{equation}
+    \frac{\dd A}{\dd t} = \left( \frac{2\pi RT\mathcal{D}s_{\mathrm{H}}\gamma}{3ph} \right) (n - 6).
+\end{equation}
+
+
+
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{06_von_neumann_izpeljava.png}
+        \caption{Turns made while travelling along the boundary. Since all films meet at \(120^\circ\), the direction turns by \(\pi/3\) at every vertex.}
+        \label{fig:von_neumann_izpeljava_nova}
+    \end{figure}
+\end{minipage}
+
+The result is remarkably elegant. It tells us that the size of $6$-sided bubbles does not change. If a bubble has fewer than $6$ sides (triangles, quadrilaterals, pentagons), it shrinks and eventually disappears. If it has more than $6$ sides, however, it grows, and the faster, the more sides it has.
+
+\subsection{Coarsening (Ostwald ripening)}
+
+A consequence of von Neumann's law is the process of ripening, or coarsening, of a foam, a simulation of which we saw at the beginning of the chapter. An apparent paradox arises here: where do the larger bubbles get the air for further growth once those with few sides have disappeared completely? The answer lies in what happens when a small bubble vanishes. When a small bubble shrinks to a point, its neighbours usually lose one side each. This means that large bubbles are constantly losing sides, and so they often become bubbles with fewer than 6 sides themselves. Nevertheless, the general macroscopic trend is clear: as time goes on, there are fewer and fewer bubbles in the foam, and on average they are ever larger.
+
+Coarsening also occurs in three-dimensional foams. In 3D there is no such simple law and the problem is considerably more complex. Nevertheless, models that simulate it very well already exist today. A state-of-the-art (SOTA) model is shown here (\href{https://www.youtube.com/watch?v=cg7k-7QThqU&t=6m42s}{simulation of 3D coarsening on YouTube}) \cite{video_3d}.
+
+\section{DRAINAGE AND FOAM STABILITY}
+
+A foam initially forms as a wet foam (with a large liquid fraction). Under the influence of gravity, the liquid between the bubbles begins to flow downwards. This process is called drainage. As a result, the bubbles are pressed ever more tightly against one another, and the films between them become thinner. When a film reaches a critically small thickness (usually between 10 and 50 nm \cite{vrij1966}), attractive van der Waals forces pull the film together, and the bubble bursts.
+
+Given that the surface tension energy is very large and the system would like to reduce its surface area, we would expect the bubbles to burst almost immediately. The main reason why bubbles persist for longer at all is surfactants.
+
+\subsection{Surfactants and the Marangoni effect}
+
+Surfactants are amphiphilic molecules with a head that likes to stay in water (hydrophilic) and a tail that avoids water (hydrophobic). They arrange themselves on the surface of the liquid and thereby greatly lower the surface tension. Foam formation therefore becomes energetically cheaper, but this is still not enough for stability. The key role in stability is played by the Marangoni effect (Figure \ref{fig:marangoni_razteg_nova}).
+
+Imagine that part of the film between two bubbles is rapidly stretched because of some disturbance. At the stretched spot the surfactant molecules are suddenly spread over a larger area, which means that their surface concentration there drops. Because there is locally less surfactant, the surface tension at that spot increases again. The larger surface tension quickly pulls the thinned patch together, so that it thickens again. The film thus behaves like an elastic band. The Marangoni effect is somewhat weakened by the surface diffusion of surfactants and by their supply from the liquid, both of which even out concentration differences. The Marangoni effect is therefore pronounced if the stretching is faster than the equalisation of the concentration.\cite{manikantan2020} The Marangoni effect gives bubbles short-term stability. Without surfactants, foams made of pure water would burst practically instantly.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{08_marangoni_razteg_v13.png}
+    \caption{Sketch of the Marangoni effect during stretching of a film. On the stretched and thinned part the surface concentration of surfactant is lower. As a result, the surface tension increases locally there; the orange arrows show the flow of liquid towards this spot.}
+    \label{fig:marangoni_razteg_nova}
+\end{figure}
+
+\subsection{The role of micelles as reservoirs}
+
+If we increase the surfactant concentration when making a foam (adding more and more soap), the surfactant first occupies the film surfaces. From the critical micelle concentration onwards \cite{ziherl2021}, it also gathers in the liquid into aggregates called micelles. These can be spherical or cylindrical (Figure \ref{fig:micela} shows a spherical micelle; the hydrophobic tails point inwards and the hydrophilic heads outwards). Micelles act as surfactant reservoirs.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{11_micela.png}
+    \caption{Left: at a low surfactant concentration there are only individual free molecules in the liquid. Right: at a higher concentration (above the critical micelle concentration) the molecules associate into micelles, shown here in spherical form, which act as a surfactant reservoir in the liquid.}
+    \label{fig:micela}
+\end{figure}
+
+When a film in such a foam is rapidly stretched, free molecules diffuse to the surface and adsorb onto it. In the process, micelles break up and replenish the supply of free molecules in the liquid.\cite{mohrbach2005} This weakens the Marangoni effect. Because the depleted surface is refilled with surfactant too quickly, there is no noticeable increase in surface tension and the film has no "elastic" force that would pull it back. Too much soap therefore reduces foam stability. The amount of soap needed for long-lasting bubbles must be just right.
+
+\subsection{Protein shells and the time scale of stability}
+
+Some foams contain proteins (e.g.\ milk or beer foam), which form a strong protein shell on the surface. This layer greatly slows down the outflow of liquid (drainage). The notion of "foam stability" is therefore very relative. The foam in champagne bursts very quickly (within a few seconds), because the water drains away quickly. In this case we do not observe coarsening processes (von Neumann's law) at all, because the bubbles disappear before they would have had time to merge and grow. In more stable foams with a protein shell, however, the bubbles last long enough for drainage to proceed very slowly. There we can observe how larger bubbles grow at the expense of smaller ones and how the foam ripens over time. In exceptional cases (some fungi with special proteins) such a foam can even last more than a year.\cite{cox2009}
+
+\section{PRINCEN'S MODEL OF FOAM SHEAR STRESS}
+
+Finally, we consider a concrete mechanical model derived from Plateau's laws. In 2D we consider a dry foam compressed between two parallel plates. We move the upper plate to the right. We are interested in the shear force with which the foam thereby acts on the plate (the shear stress) and in how the foam deforms in the process. The model we use was developed by H. M. Princen \cite{princen1983}; the derivations are done in my own simpler way, but lead to the same results. The model can be tried out interactively in the \href{https://github.com/GalZajc/Princenov-2D-model-suhe-pene}{interactive implementation of the model on GitHub}.
+
+\subsection{Geometric model of a $100\%$ dry foam}
+
+We will assume an idealised case:
+\begin{itemize}
+    \item 2D infinitely long cylindrical bubbles,
+    \item constant surface tension $\gamma$,
+    \item bubbles of equal size,
+    \item a completely dry foam ($100\%$ air), which means hexagons with walls of zero thickness (Figure \ref{fig:dry_princen_nova} (a) and (d)).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.85\textwidth]{06_princen_idealna_suha_pena_v12.png}
+    \caption{Unit cell of Princen's model for a $100\%$ dry foam. (a) Unloaded hexagonal network. (b) Elastically deformed network. (c) At the critical displacement the central film vanishes and an unstable fourfold junction is formed. (d) After the T1 rearrangement the soap film is already connected as at the beginning, while the Bravais cell is shown still tilted by the same amount.}
+    \label{fig:dry_princen_nova}
+\end{figure}
+
+In such a configuration we consider a single Bravais unit cell (a parallelogram), which, through repetition, describes the whole foam. We also assume that the soap film does not slip where it meets the plates. When we start moving the upper plate horizontally by some displacement $\Delta x$, the hexagonal network deforms.
+
+Because of symmetry, the films always pierce the sides of the parallelogram exactly at their midpoints (points $\mathbf{T},-\mathbf{T},\mathbf{L}$ and $-\mathbf{L}$ in Figure \ref{fig:dry_princen_nova}). The only remaining unknown in this geometry is the junction point $\mathbf{P}$, where these edges meet inside the cell.
+
+We place the origin of the coordinate system at the centre of the cell $\mathbf{M}=\begin{pmatrix}0\\0\end{pmatrix}$ and express the other points. The width of the cell is $\sqrt{3}a$, and its height is $\frac{3}{2}a$. The vertices of the parallelogram are then $\mathbf{C} = \begin{pmatrix}\frac{\sqrt{3}}{4}a + \frac{\Delta x}{2} \\ \frac{3}{4}a\end{pmatrix}$, $\mathbf{A} = -\mathbf{C}$, $\mathbf{D} = \begin{pmatrix}-\frac{3\sqrt{3}}{4}a + \frac{\Delta x}{2} \\ \frac{3}{4}a\end{pmatrix}$ and $\mathbf{B} = -\mathbf{D}$, and from these the midpoints of the sides:
+\begin{equation*}
+    \mathbf{T} = \frac{\mathbf{D} + \mathbf{C}}{2} = \begin{pmatrix}-\frac{\sqrt{3}}{4}a + \frac{\Delta x}{2} \\ \frac{3}{4}a\end{pmatrix}, \qquad
+    \mathbf{L} = \frac{\mathbf{A} + \mathbf{D}}{2} = \begin{pmatrix}-\frac{\sqrt{3}}{2}a \\ 0\end{pmatrix}
+\end{equation*}
+
+The position of the point $\mathbf{P}$ is determined by Plateau's third law: we require vector equilibrium, that is, the three unit vectors pointing from the point $\mathbf{P}$ towards the points $\mathbf{T}, \mathbf{L}$ and $\mathbf{M}$ must sum to zero.
+\begin{equation}
+    \frac{\mathbf{T}-\mathbf{P}}{|\mathbf{T}-\mathbf{P}|}+\frac{\mathbf{L}-\mathbf{P}}{|\mathbf{L}-\mathbf{P}|}+\frac{\mathbf{M}-\mathbf{P}}{|\mathbf{M}-\mathbf{P}|}=\begin{pmatrix}0\\0\end{pmatrix}.
+\end{equation}
+This is a system of two equations with two unknowns (the coordinates of the point $\mathbf{P}$). The solution of the system is:
+\begin{equation}
+    \mathbf{P}(\Delta x) = \begin{pmatrix}-\frac{\sqrt{3}}{4}a + \frac{3a^2 \Delta x}{9a^2 + \Delta x^2} \\ \frac{3a(3a^2 - \Delta x^2)}{4(9a^2 + \Delta x^2)}\end{pmatrix}.
+\end{equation}
+
+\subsection{Shear stress and rearrangement}
+
+The Bravais cell pulls on the upper plate via the film $\mathbf{PT}$, with a force $2\gamma \ell$. To calculate the shear stress on the plate $\tau = F/\mathcal{A}$, we take the horizontal component of this force:
+\begin{align}
+    \tau &= \frac{F}{\mathcal{A}} = \frac{2\gamma \ell \frac{(\mathbf{T}-\mathbf{P})_x}{|\mathbf{T}-\mathbf{P}|}}{\sqrt{3}a \ell} = \frac{2\gamma}{\sqrt{3}a} \frac{1}{\sqrt{1 + \left(\frac{3a}{\Delta x}\right)^2}}.
+\end{align}
+
+\newpage
+Let us look at this result in the following graph (Figure \ref{fig:stress_curves_nova}, for the dry limit $\phi\to1$). We see a clear trend: as the plate is moved, the force at first increases almost linearly; the foam behaves like an ideally elastic material with a definite shear modulus.
+
+When the upper plate has been displaced by a critical value, however, the points $\mathbf{P}$ and $-\mathbf{P}$ apparently merge into one. The length of the central film $\mathbf{PM}$ drops to zero. Suddenly four films meet at a single point. According to Plateau's laws such a configuration is unstable, so a so-called T1 rearrangement takes place: the fourfold junction splits into two new stable threefold junctions. After the rearrangement the system returns to a new equilibrium position of unloaded regular hexagons, and the force on the plate instantly drops to zero. This nicely explains the liquid-like response of foam under load that we observe in practice.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{07_princen_napetost_deformacija.png}
+    \caption{Normalised shear stress $\tau a / \gamma$ as a function of the displacement $\Delta x/a$ for several packing fractions $\phi$. In the dry limit $\phi\to1$ the stress increases almost linearly and then, at the rearrangement at the far right edge, drops vertically. The central symmetric curve corresponds to the limit of round bubbles $\phi=\pi/(2\sqrt3)$. The dots mark the end of the stable equilibrium branch (more on this later).}
+    \label{fig:stress_curves_nova}
+\end{figure}
+
+\newpage
+\subsection{Model of a foam with a finite liquid fraction}
+
+Now let us look at what changes if the foam is not completely dry $(\phi<1)$. The films now meet in extended liquid regions (see Figure \ref{fig:wet_princen}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{05_princen_geometrija_koncni_delez_tekocine.png}
+    \caption{The same as Figure \ref{fig:dry_princen_nova} but for $\phi=0.96$. (a) Initial equilibrium configuration. (b) Just before the liquid regions touch, an extremely short intermediate film still exists. (c) Just after contact, the liquid regions merge into a single liquid region. This region is bounded by four circular arcs. (d) Further deformation. (e) Symmetric configuration in the middle of a very fast (continuous) change of shape. (f)--(i) The continuation proceeds practically as a mirror image through states (d)--(a). Only the extensions of the films inside the liquid regions are drawn dashed.}
+    \label{fig:wet_princen}
+\end{figure}
+
+The main difference in the presence of liquid, which can also be seen in Figure \ref{fig:stress_curves_nova}, is that the foam reaches the end of the stable equilibrium branch when the liquid regions merge. From there on, the geometry of the merged region changes rapidly (continuously), after which the liquid region splits into two again and the rearrangement is completed continuously. The maximum shear stress is smaller than for a $100\%$ dry foam.
+
+\newpage
+\subsection{Derivation for a general packing fraction}
+
+As long as the liquid regions are separate, the shear force is exactly the same as for a $100\%$ dry foam. The point $P$ is still at the same place, which is now the centre of the liquid region. Things change only when the liquid regions come into contact. We obtain one connected central liquid channel, which we will construct directly.
+
+Before the construction we need two auxiliary physical facts:
+\begin{itemize}
+    \item \textbf{The angle at a cusp of the liquid region is exactly $0^{\circ}$ (the cusps are perfectly sharp)}. This is because a film has two surfaces, whereas the boundary of a liquid region has one. We can imagine this junction being pulled by two strings with force $F$ and one string with force $2F$. The only way to achieve such an equilibrium is for the two strings with force $F$ to both pull in the same direction (opposite to the direction of the string with force $2F$).
+    \item \textbf{All four edges of the liquid region are circular arcs with the same radius} $\rho$\textbf{.} This follows from the Young--Laplace relation, since all the gas cells are identical and therefore also have the same pressure.
+\end{itemize}
+
+These two auxiliary facts prove the tangent dashed circles drawn in Figures \ref{fig:wet_princen} (c)--(g). Now let us try simply to construct the solution using such circles. We choose a trial point $\mathbf P$ and draw the line segments $\mathbf{LP}$, $\mathbf{PT}$, $\mathbf{P}(-\mathbf{P})$, $(-\mathbf{L})(-\mathbf{P})$, $(-\mathbf{P})(-\mathbf{T})$ (Figure \ref{fig:mode2_random}). The drawn segments form a kind of skeleton. Now let us also choose some trial radius $\rho$ and fit $4$ tangent circles against the drawn skeleton. We see that the resulting construction resembles the true solution; the only problem is that the four circular arcs do not join up into a closed shape of a liquid region. Why do the circular arcs not close? Because we have chosen the wrong position of the point $\mathbf{P}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.57\textwidth]{12_princen_mode2_random.png}
+    \caption{Trial construction with randomly chosen $\mathbf P$ and $\rho$. The blue lines are the skeleton of the films. Each circle is tangent to its own pair of films, but the red and green tangent marks on the shared films do not coincide. The circles therefore do not enclose a closed liquid region.}
+    \label{fig:mode2_random}
+\end{figure}
+
+To obtain a physically meaningful, closed liquid region, the red and green tangent marks on every shared film must coincide. Because of central symmetry, it is sufficient for the tangent points on the upper and left films to match; the mirrored pairs of tangent points then match automatically. Our goal is therefore to express the positions of the red and green tangent marks in terms of the position of the point $\mathbf{P}$, equate them, and obtain the correct position of the point $\mathbf{P}$ from this system. We will not write out the procedure here, since every student knows how to find the bisector of two lines and determine a tangent circle. The simplified result obtained in this way is a system of equations for $\mathbf{P}$:
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+    \rho(\mathbf T-\mathbf P)\cdot(\mathbf L-\mathbf P)
+    &=-\left|\mathbf P\mathbin{\times}\mathbf L\right|
+    |\mathbf T-\mathbf P|,\\
+    \rho(\mathbf T-\mathbf P)\cdot(\mathbf L-\mathbf P)
+    &=-\left|\mathbf P\mathbin{\times}\mathbf T\right|
+    |\mathbf L-\mathbf P|.
+    \end{aligned}}
+    \label{eq:mode2_sklenitev}
+\end{equation}
+When these two conditions are satisfied, the circles enclose a closed liquid region (Figure \ref{fig:mode2_closed} (a)).
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{13_princen_mode2_closed.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{14_princen_mode2_area.png}
+    \end{minipage}
+    \caption{(a) The correct construction. The red and green tangent marks now coincide. The circles bound the blue liquid region. (b) Area construction. The rhombus connects the centres of the four tangent circles. From its area we subtract the four orange circular sectors, whose total area is $\pi\rho^2$; what remains is the blue liquid channel.}
+    \label{fig:mode2_closed}
+    \label{fig:mode2_area}
+\end{figure}
+
+Now that we have obtained the physically correct solution, we can also calculate the size of the liquid region (Figure \ref{fig:mode2_area} (b)). This determines the packing fraction $\phi$. The centres of the circles form a rhombus with side $2\rho$. From its area we must subtract four circular sectors. Their angles add up to $2\pi$, so their total area is $\pi\rho^2$. In this way we obtain the packing fraction $\phi$ expressed in terms of the radius $\rho$.
+
+\begin{equation}
+    \boxed{
+    \rho^2\left(
+        4\frac{|(\mathbf T-\mathbf P)\mathbin{\times}(\mathbf L-\mathbf P)|}
+        {|\mathbf T-\mathbf P|\,|\mathbf L-\mathbf P|}
+        -\pi
+    \right)
+    =(1-\phi)\frac{3\sqrt3}{2}a^2.}
+    \label{eq:mode2_ploscina_kanala}
+\end{equation}
+
+This completes the calculation. The stress is obtained in the same way as before in the case of a $100\%$ dry foam:
+\begin{equation}
+    \tau=\frac{F}{\mathcal{A}}
+    =\frac{2\gamma\ell\,
+    \dfrac{(\mathbf T-\mathbf P)_x}{|\mathbf T-\mathbf P|}}
+    {\sqrt3a\ell}.
+    \label{eq:mode2_napetost}
+\end{equation}
+Here $\mathbf P$, together with $\rho$, is the solution of the system of equations
+$[\eqref{eq:mode2_sklenitev},\eqref{eq:mode2_ploscina_kanala}]$. The system can only be solved numerically. Numerical evaluation of equation \eqref{eq:mode2_napetost} gives the stress curves that we saw in Figure \ref{fig:stress_curves_nova}.
+
+\newpage
+\section{CONCLUSION}
+
+A foam starts out as a liquid with gas bubbles and a large surface energy. As the water drains away, we pass from a wet foam with round bubbles to a dry foam with deformed cells, thin films and Plateau borders. The geometry of such a foam obeys the simple Plateau's laws.
+
+From Plateau's third law follows an elegant geometric derivation of von Neumann's law for a 2D foam: the rate at which a bubble grows or shrinks is dictated solely by the number of its sides. In the long run, the decay of foam is slowed down by processes such as the Marangoni effect and the formation of protein shells.
+
+At the macroscopic level, the simple microscopic rules of foam translate into the shear stress of the system, as illustrated by Princen's model. From the simple assumptions of a dry foam and the system of equations for preserving the $120^\circ$ angle between films, we can accurately predict the stress curves and the point of the T1 rearrangement, where the foam yields plastically and returns to a stable shape. This intuition reliably connects the microscopic mechanisms with the final macroscopic properties.
+
+\begingroup
+\small
+\raggedright
+\renewcommand{\refname}{Content references}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{hutzler2005}
+D. Weaire and S. Hutzler,
+\textit{The Physics of Foams},
+Oxford University Press, 2000.
+\href{https://doi.org/10.1093/oso/9780198505518.001.0001}{doi:10.1093/oso/9780198505518.001.0001}.
+
+\bibitem{drenckhan2015}
+W. Drenckhan and S. Hutzler,
+\textit{Structure and energy of liquid foams},
+Advances in Colloid and Interface Science \textbf{224} (2015), 1--16.
+\href{https://doi.org/10.1016/j.cis.2015.05.004}{doi:10.1016/j.cis.2015.05.004}.
+
+\bibitem{weaire2007}
+D. Weaire, M. F. Vaz, P. I. C. Teixeira and M. A. Fortes,
+\textit{Instabilities in Liquid Foams},
+Soft Matter \textbf{3} (2007), 47--57.
+\href{https://doi.org/10.1039/B608466B}{doi:10.1039/B608466B}.
+
+\bibitem{taylor1976}
+J. E. Taylor,
+\textit{The Structure of Singularities in Soap-Bubble-Like and Soap-Film-Like Minimal Surfaces},
+Annals of Mathematics \textbf{103} (1976), 489--539.
+
+\bibitem{video_2d}
+Kenny Erleben,
+\textit{2D Dry Foam: Coarsening example using parallel methods},
+YouTube (video).
+\href{https://www.youtube.com/watch?v=xatGqwC8WEc}{Link to the video}; source of the frames in Figure \ref{fig:von_neumann_simulacija_nova}.
+
+\bibitem{schimming2017}
+C. D. Schimming and D. J. Durian,
+\textit{Border-crossing model for the diffusive coarsening of two-dimensional and quasi-two-dimensional wet foams},
+Physical Review E \textbf{96} (2017), 032805.
+\href{https://doi.org/10.1103/PhysRevE.96.032805}{doi:10.1103/PhysRevE.96.032805}.
+
+\bibitem{video_3d}
+Two Minute Papers,
+\textit{The Physics Glitch Everyone Gave Up On\ldots\ Finally Fixed},
+YouTube (video).
+\href{https://www.youtube.com/watch?v=cg7k-7QThqU&t=6m42s}{Link to the video from 6:42}.
+
+\bibitem{vrij1966}
+A. Vrij,
+\textit{Possible mechanism for the spontaneous rupture of thin, free liquid films},
+Discussions of the Faraday Society \textbf{42} (1966), 23--33.
+\href{https://doi.org/10.1039/DF9664200023}{doi:10.1039/DF9664200023}.
+
+\bibitem{manikantan2020}
+H. Manikantan and T. M. Squires,
+\textit{Surfactant dynamics: hidden variables controlling fluid flows},
+Journal of Fluid Mechanics \textbf{892} (2020), P1.
+\href{https://doi.org/10.1017/jfm.2020.170}{doi:10.1017/jfm.2020.170}.
+
+\bibitem{ziherl2021}
+P. Ziherl,
+\textit{Biophysics of membranes, cells, and tissues: lecture notes},
+Faculty of Mathematics and Physics, University of Ljubljana, 2021.
+
+\bibitem{mohrbach2005}
+H. Mohrbach,
+\textit{Kinetics of nonionic surfactant adsorption at a fluid-fluid interface from a micellar solution},
+The Journal of Chemical Physics \textbf{123} (2005), 126101.
+\href{https://doi.org/10.1063/1.2036968}{doi:10.1063/1.2036968}.
+
+\bibitem{cox2009}
+A. R. Cox, D. L. Aldred and A. B. Russell,
+\textit{Exceptional Stability of Food Foams Using Class II Hydrophobin HFBII},
+Food Hydrocolloids \textbf{23} (2009), 366--376.
+\href{https://doi.org/10.1016/j.foodhyd.2008.03.001}{doi:10.1016/j.foodhyd.2008.03.001}.
+
+\bibitem{princen1983}
+H. M. Princen,
+\textit{Rheology of Foams and Highly Concentrated Emulsions. I. Elastic Properties and Yield Stress of a Cylindrical Model System},
+Journal of Colloid and Interface Science \textbf{91} (1983), 160--175.
+\href{https://doi.org/10.1016/0021-9797(83)90323-5}{doi:10.1016/0021-9797(83)90323-5}.
+
+\end{thebibliography}
+
+\newpage
+\renewcommand{\refname}{Image sources}
+\begin{thebibliography}{S6}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[S1]{slika_voda}
+Andrew Fiscus DDS,
+\textit{Is Sparkling Water Bad for My Teeth?}
+Place of publication of the left photograph in Figure \ref{fig:mokra_pena_kozarca}; the original author of the photograph has not been confirmed.
+\href{https://www.fiscusdentistry.com/is-sparkling-water-bad-for-my-teeth/}{Web post}.
+
+\bibitem[S2]{slika_pivo}
+MensaHome,
+\textit{Chill Glass 500ml for Beer} (Krosno product).
+Place of publication of the right photograph in Figure \ref{fig:mokra_pena_kozarca}; the original author of the photograph has not been confirmed.
+\href{https://mensahome.eu/en/krosno-chill-glass-500ml-for-beer-06262}{Web post}.
+
+\bibitem[S3]{slika_suha_2d}
+A. T. Chieco and D. J. Durian, authors of image \ref{fig:suha_pena_tri_pogledi} (a).
+Published in: A. Sundermier (University of Pennsylvania),
+\textit{Physicists shed light on how wetness affects a phenomenon in foams},
+Phys.org, 5 December 2017.
+\href{https://phys.org/news/2017-12-physicists-affects-phenomenon-foams.html}{Web post crediting the image authors}.
+
+\bibitem[S4]{slika_suha_3d}
+Paul VanDerWerf,
+\textit{Soap Bubbles}, Flickr; photographed on 22 May 2018, published on 27 May 2018.
+Crop of the photograph in Figure \ref{fig:suha_pena_tri_pogledi} (b).
+\href{https://www.flickr.com/photos/pavdw/41493399275/}{Original post};
+\href{https://commons.wikimedia.org/wiki/File:Soap_Bubbles_(41493399275).jpg}{Wikimedia Commons};
+licence \href{https://creativecommons.org/licenses/by/2.0/}{CC BY 2.0}.
+
+\bibitem[S5]{slika_kanal}
+T. Lohse and L. C. Werner,
+\textit{Semi-flexible Additive Manufacturing Materials for Modularization Purposes: A modular assembly proposal for a foam edge-based spatial framework},
+Proceedings of the 37th eCAADe and 23rd SIGraDi Conference, vol. 1 (2019), 463--470.
+Place of publication of the sketch in Figure \ref{fig:suha_pena_tri_pogledi} (c): Figure 2(b), p. 465; the original authorship of the sketch has not been confirmed.
+\href{https://www.researchgate.net/figure/a-Plateaus-equilibrium-rules-in-dry-foam-polyhedral-cells-b-Plateaus-ideal-dry-foam_fig2_335830533}{Figure post};
+\href{https://doi.org/10.5151/proceedings-ecaadesigradi2019_408}{doi:10.5151/proceedings-ecaadesigradi2019\_408}.
+
+\bibitem[S6]{slika_plateau}
+Andrei Jipa (stratocaster47),
+\textit{Plateau's Laws, Soap Bubbles \& Grasshopper},
+WeWantToLearn.net, 14 November 2012.
+Figure \ref{fig:plateaujeva_pravila_3d_nova} is a crop of the sketches from the
+\href{https://wewanttolearn.files.wordpress.com/2012/11/blog1.jpg}{original image};
+\href{https://wewanttolearn.net/2012/11/14/plateaus-laws-soap-bubbles-grasshopper/}{original post}.
+
+\end{thebibliography}
+
+These sources are used only for the images, not for the content of the report.
+\endgroup
+\end{document}
