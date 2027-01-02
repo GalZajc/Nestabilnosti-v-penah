@@ -1,7 +1,7 @@
 # Princenov model striga 2D pene / Instabilities in Liquid Foams
 
 > **🇬🇧 English / Angleška različica**
-> - **English seminar paper (LaTeX, AI translation, unverified):** [`seminarska/Nestabilnosti_v_penah_EN.tex`](seminarska/Nestabilnosti_v_penah_EN.tex)
+> - **English seminar paper (PDF — click to read):** [`seminarska/Nestabilnosti_v_penah_EN.pdf`](seminarska/Nestabilnosti_v_penah_EN.pdf) · **LaTeX:** [`Nestabilnosti_v_penah_EN.tex`](seminarska/Nestabilnosti_v_penah_EN.tex) *(AI translation, 1:1 checked, 0 layout errors)*
 > - **Slovenian original (PDF & LaTeX):** [`seminarska/Nestabilnosti_v_penah.pdf`](seminarska/Nestabilnosti_v_penah.pdf) · [`seminarska/Nestabilnosti_v_penah.tex`](seminarska/Nestabilnosti_v_penah.tex)
 > - **Summary:** Interactive visualization of Princen's 2D monodisperse foam shear model (Mode I, transition to Mode II, stability limit, periodic T1 swap, and finite film-thickness correction) together with the seminar paper on instabilities in liquid foams.
 > - **Full English overview:** [`README.en.md`](README.en.md)
