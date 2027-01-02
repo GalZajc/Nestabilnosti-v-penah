@@ -1,6 +1,6 @@
 # Instabilities in Liquid Foams & Princen 2D Foam Shear Model
 
-**[Slovenian README](README.md)** · **[English paper (`Nestabilnosti_v_penah_EN.tex`)](seminarska/Nestabilnosti_v_penah_EN.tex)** · **[Slovenian PDF](seminarska/Nestabilnosti_v_penah.pdf)** · **[Slovenian LaTeX](seminarska/Nestabilnosti_v_penah.tex)**
+**[Slovenian README](README.md)** · **[English PDF](seminarska/Nestabilnosti_v_penah_EN.pdf)** · **[English LaTeX](seminarska/Nestabilnosti_v_penah_EN.tex)** · **[Slovenian PDF](seminarska/Nestabilnosti_v_penah.pdf)** · **[Slovenian LaTeX](seminarska/Nestabilnosti_v_penah.tex)**
 
 > **Note:** `seminarska/Nestabilnosti_v_penah_EN.tex` is an AI-generated English translation of the original Slovenian seminar paper and has not yet been manually proofread.
 
