@@ -1,4 +1,17 @@
-# Princenov model striga 2D pene
+# Princenov model striga 2D pene / Instabilities in Liquid Foams
+
+> **🇬🇧 English / Angleška različica**
+> - **English seminar paper (LaTeX, AI translation, unverified):** [`seminarska/Nestabilnosti_v_penah_EN.tex`](seminarska/Nestabilnosti_v_penah_EN.tex)
+> - **Slovenian original (PDF & LaTeX):** [`seminarska/Nestabilnosti_v_penah.pdf`](seminarska/Nestabilnosti_v_penah.pdf) · [`seminarska/Nestabilnosti_v_penah.tex`](seminarska/Nestabilnosti_v_penah.tex)
+> - **Summary:** Interactive visualization of Princen's 2D monodisperse foam shear model (Mode I, transition to Mode II, stability limit, periodic T1 swap, and finite film-thickness correction) together with the seminar paper on instabilities in liquid foams.
+> - **Full English overview:** [`README.en.md`](README.en.md)
+
+<p align="center">
+  <img src="seminarska/Images/07_princen_napetost_deformacija.png" alt="Princen model stress-strain curve" width="48%" />
+  <img src="seminarska/Images/05_plateaujeva_pravila_3d_v12.png" alt="Plateau's laws in 3D foam" width="48%" />
+</p>
+
+---
 
 Interaktivni prikaz natančno rešuje geometrijo Princenovega modela za monodisperzno dvodimenzionalno peno. Vključuje način I, prehod v način II, stabilnostno mejo, periodični preskok T1 in Princenov popravek za končno debelino filma. Kombinacije deleža plina in debeline filma, ki kršijo geometrijski pogoj obstoja, niso dovoljene.
 
